@@ -12,6 +12,9 @@ export const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const readFile = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 export const readJson = (rel) => JSON.parse(readFile(rel));
 
+// 需求规定的画布尺寸（写死为字面量，防止 manifest 被改动后自洽通过）。
+export const CANVAS = { square: [1080, 1080], portrait: [1242, 1656], long: [1080, 0], social: [800, 800], guide: [1240, 1754] };
+
 // PNG 的 IHDR 固定在第 16 字节起：宽 4 字节、高 4 字节（大端）。
 export function pngSize(rel) {
   const b = fs.readFileSync(path.join(ROOT, rel));
@@ -35,20 +38,37 @@ export function checkSizes() {
   const man = readJson('manifest.json');
   for (const fmt of ['square', 'portrait']) {
     const [ew, eh] = man.sizes[fmt];
+    const [cw, ch] = CANVAS[fmt];
+    if (ew !== cw || eh !== ch) rows.push([fmt + '/manifest', `${ew}×${eh}`, false]);
     for (const p of man.carousels[fmt].pages) {
       const s = pngSize(p.png);
-      rows.push([fmt + '/' + p.type, `${s.w}×${s.h}`, s.w === ew && s.h === eh]);
+      rows.push([fmt + '/' + p.type, `${s.w}×${s.h}`, s.w === cw && s.h === ch]);
     }
   }
   for (const s of man.social) {
     const g = pngSize(s.png);
     rows.push(['social/' + s.variant, `${g.w}×${g.h}`, g.w === 800 && g.h === 800]);
   }
+  {
+    const g = pngSize(man.guide.png);
+    rows.push(['guide/usage', `${g.w}×${g.h}`, g.w === CANVAS.guide[0] && g.h === CANVAS.guide[1]]);
+  }
   for (const l of man.longs) {
     const g = pngSize(l.png);
     rows.push(['long/' + l.slug, `${g.w}×${g.h}`, g.w === FORMATS.long.w && g.h === l.height && g.h >= 3000 && g.h <= 5000]);
   }
   return rows;
+}
+
+// PNG 实测清单：verify 直接打印并写 docs/checks/sizes.txt，正文里的数字以此为准。
+export function checkPngInventory() {
+  const man = readJson('manifest.json');
+  const out = [];
+  for (const fmt of ['square', 'portrait']) for (const p of man.carousels[fmt].pages) out.push({ file: p.png, ...pngSize(p.png) });
+  for (const l of man.longs) out.push({ file: l.png, ...pngSize(l.png) });
+  for (const s of man.social) out.push({ file: s.png, ...pngSize(s.png) });
+  out.push({ file: man.guide.png, ...pngSize(man.guide.png) });
+  return out;
 }
 
 // 2) 5 种页型 + 页码统一（同一字号/同一右下锚点偏移/同一 NN / MM 写法）
@@ -168,6 +188,7 @@ export function checkOverflow() {
 export function runAll() {
   return {
     sizes: checkSizes(),
+    pngs: checkPngInventory(),
     pageTypes: checkPageTypes(),
     agenda: checkAgendaFlow(),
     badges: checkBadges(),

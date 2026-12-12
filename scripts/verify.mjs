@@ -15,12 +15,14 @@ for (const p of r.pageTypes) {
   verdict(p.ok, '页码统一 ' + p.fmt, `${p.pageNumbers.join(' ')} · 右下偏移 ${p.right}/${p.bottom}`);
 }
 for (const s of r.sizes) verdict(s[2], 'PNG 尺寸 ' + s[0], s[1]);
+for (const p of r.pngs) t(`MEASURE  ${p.file}  ${p.w}×${p.h}`);
 
 t('== AC2 长图议程 3–8 项自动排布 ==');
 for (const a of r.agenda) {
   verdict(a.inRange && a.gapOk && a.noOverlap && a.rows === a.n, `议程 ${a.n} 项`,
-    `整图 ${a.height} px · 模块间距 ${a.gap} px · 行高不重叠 ${a.noOverlap}`);
+    `行距 ${a.gap} px · 行数 ${a.rows} · 行位置不重叠 ${a.noOverlap} · 整图在 3000–5000 px 内 ${a.inRange}`);
 }
+for (const l of r.pngs.filter((p) => p.file.includes('long-'))) verdict(l.h >= 3000 && l.h <= 5000, '长图 PNG 实测高 ' + l.file.split('/').pop(), `${l.w}×${l.h}`);
 
 t('== AC3 活动类型标签 3 种样式 ==');
 const labels = r.badges.map((b) => b.label).join(',');
@@ -40,4 +42,5 @@ verdict(r.overflow.bad.length === 0, '文本不溢出', `核对 ${r.overflow.che
 t(fail === 0 ? '总计：全部通过' : `总计：${fail} 项失败`);
 fs.mkdirSync(path.join(ROOT, 'docs/checks'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'docs/checks/ac-states.log'), lines.join('\n') + '\n');
+fs.writeFileSync(path.join(ROOT, 'docs/checks/sizes.txt'), ['# PNG 实测尺寸（verify.mjs 从 PNG 头部读取，非手写）', ...r.pngs.map((p) => `${p.file}\t${p.w}×${p.h}`)].join('\n') + '\n');
 process.exit(fail === 0 ? 0 : 1);

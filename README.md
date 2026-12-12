@@ -9,8 +9,8 @@
 ```bash
 npm ci          # 只依赖 @resvg/resvg-js 2.6.2（本地渲染 PNG，不联网、不加载系统字体）
 npm run build   # 写 SVG 源文件 + 渲染 PNG + 生成 manifest.json
-npm run verify  # 逐条打印 AC 状态，写 docs/checks/ac-states.log
-npm test        # node --test，11 条用例把 AC 固化成断言
+npm run verify  # 逐条打印 AC 状态 + 每张 PNG 实测 MEASURE 行，写 docs/checks/ac-states.log 与 sizes.txt
+npm test        # node --test，14 条用例把 AC 固化成断言
 npm run check   # build + verify + test 一次跑完
 ```
 
@@ -24,7 +24,7 @@ content/        每张图的虚构内容示例（改这里就能换文案）
 templates/      SVG 可编辑源文件（Illustrator、Figma、Inkscape 均可直接打开改）
 exports/        PNG 成品，按内容命名
 assets/fonts/   Noto Sans SC 子集（SIL OFL 1.1，可商用），每档约 150 KB
-docs/           usage.md 与 checks/ac-states.log（自动核对结果）
+docs/           usage.md 与 checks/ac-states.log、checks/sizes.txt（PNG 实测尺寸）
 tests/          node --test 用例
 scripts/        verify 核对脚本、字体子集脚本
 manifest.json   构建产物清单：画幅、页型、文件路径、长图高度与模块坐标

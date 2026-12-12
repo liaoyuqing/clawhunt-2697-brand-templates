@@ -15,16 +15,36 @@ PASS  PNG 尺寸 portrait/quote  1242×1656
 PASS  PNG 尺寸 portrait/ending  1242×1656
 PASS  PNG 尺寸 social/preview  800×800
 PASS  PNG 尺寸 social/deadline  800×800
+PASS  PNG 尺寸 guide/usage  1240×1754
 PASS  PNG 尺寸 long/long-3items-public  1080×3311
 PASS  PNG 尺寸 long/long-8items-members  1080×4131
 PASS  PNG 尺寸 long/long-4items-closed  1080×3555
+MEASURE  exports/square-01-cover.png  1080×1080
+MEASURE  exports/square-02-content.png  1080×1080
+MEASURE  exports/square-03-data.png  1080×1080
+MEASURE  exports/square-04-quote.png  1080×1080
+MEASURE  exports/square-05-ending.png  1080×1080
+MEASURE  exports/portrait-01-cover.png  1242×1656
+MEASURE  exports/portrait-02-content.png  1242×1656
+MEASURE  exports/portrait-03-data.png  1242×1656
+MEASURE  exports/portrait-04-quote.png  1242×1656
+MEASURE  exports/portrait-05-ending.png  1242×1656
+MEASURE  exports/long-3items-public.png  1080×3311
+MEASURE  exports/long-8items-members.png  1080×4131
+MEASURE  exports/long-4items-closed.png  1080×3555
+MEASURE  exports/social-preview.png  800×800
+MEASURE  exports/social-deadline.png  800×800
+MEASURE  exports/usage-guide.png  1240×1754
 == AC2 长图议程 3–8 项自动排布 ==
-PASS  议程 3 项  整图 3311 px · 模块间距 56 px · 行高不重叠 true
-PASS  议程 4 项  整图 3455 px · 模块间距 56 px · 行高不重叠 true
-PASS  议程 5 项  整图 3599 px · 模块间距 56 px · 行高不重叠 true
-PASS  议程 6 项  整图 3743 px · 模块间距 56 px · 行高不重叠 true
-PASS  议程 7 项  整图 3887 px · 模块间距 56 px · 行高不重叠 true
-PASS  议程 8 项  整图 4031 px · 模块间距 56 px · 行高不重叠 true
+PASS  议程 3 项  行距 56 px · 行数 3 · 行位置不重叠 true · 整图在 3000–5000 px 内 true
+PASS  议程 4 项  行距 56 px · 行数 4 · 行位置不重叠 true · 整图在 3000–5000 px 内 true
+PASS  议程 5 项  行距 56 px · 行数 5 · 行位置不重叠 true · 整图在 3000–5000 px 内 true
+PASS  议程 6 项  行距 56 px · 行数 6 · 行位置不重叠 true · 整图在 3000–5000 px 内 true
+PASS  议程 7 项  行距 56 px · 行数 7 · 行位置不重叠 true · 整图在 3000–5000 px 内 true
+PASS  议程 8 项  行距 56 px · 行数 8 · 行位置不重叠 true · 整图在 3000–5000 px 内 true
+PASS  长图 PNG 实测高 long-3items-public.png  1080×3311
+PASS  长图 PNG 实测高 long-8items-members.png  1080×4131
+PASS  长图 PNG 实测高 long-4items-closed.png  1080×3555
 == AC3 活动类型标签 3 种样式 ==
 PASS  标签文字  公开,会员专享,闭门会
 PASS  填充色互不相同  public:#E8DCC8 member:#1F2A44 closed:none

@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 clean/
 docs/checks/clean-*/
+precheck-*.json
+.repo-queue-r3/
+docs/checks/body-*

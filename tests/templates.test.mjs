@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, readJson, readFile, pngSize, checkSizes, checkPageTypes, checkAgendaFlow, checkBadges, checkGuests, checkHygiene, checkOverflow, texts } from '../scripts/verify-core.mjs';
+import { ROOT, readJson, readFile, pngSize, checkSizes, checkPngInventory, checkPageTypes, checkAgendaFlow, checkBadges, checkGuests, checkHygiene, checkOverflow, texts } from '../scripts/verify-core.mjs';
 
 const man = readJson('manifest.json');
 
@@ -25,6 +25,16 @@ test('AC1 页码样式统一（同一字级、右下同一锚点、NN / MM）', 
 
 test('AC1 PNG 成品尺寸与画幅一致', () => {
   for (const r of checkSizes()) assert.ok(r[2], r[0] + ' 实际 ' + r[1]);
+});
+
+test('AC1 竖图画布为 1242×1656（字面量，不依赖 manifest）', () => {
+  for (const p of man.carousels.portrait.pages) {
+    const s = pngSize(p.png);
+    assert.equal(s.w, 1242, p.png + ' 宽');
+    assert.equal(s.h, 1656, p.png + ' 高');
+  }
+  const svg = readFile(man.carousels.portrait.pages[0].svg);
+  assert.ok(/width="1242" height="1656"/.test(svg), '竖图 SVG 根节点画布');
 });
 
 test('AC2 长图议程 3–8 项增减后自动排布', () => {
@@ -72,6 +82,27 @@ test('长图高度落在 3000–5000 px', () => {
     const s = pngSize(l.png);
     assert.equal(s.w, 1080);
     assert.ok(s.h >= 3000 && s.h <= 5000, l.slug + ' ' + s.h);
+    assert.equal(s.h, l.height, l.slug + ' manifest 与 PNG 实测不一致');
+  }
+  // 正文引用的两个导出示例高度，直接钉在 PNG 实测值上
+  assert.equal(pngSize('exports/long-3items-public.png').h, 3311);
+  assert.equal(pngSize('exports/long-8items-members.png').h, 4131);
+});
+
+test('docs/checks/sizes.txt 与实际 PNG 头部逐张一致', () => {
+  const txt = readFile('docs/checks/sizes.txt');
+  for (const p of checkPngInventory()) {
+    assert.ok(txt.includes(p.file + '\t' + p.w + '×' + p.h), '缺少 ' + p.file);
+  }
+});
+
+test('占位格式唯一：无英文变体', () => {
+  const bad = /Guest [A-Z]|Fictional|Member Space Platform|示例站点/;
+  const files = ['README.md', 'docs/usage.md', 'src/tokens.mjs', 'src/long.mjs',
+    ...man.longs.map((l) => l.svg), ...man.carousels.portrait.pages.map((p) => p.svg)];
+  for (const f of files) {
+    if (!fs.existsSync(path.join(ROOT, f))) continue;
+    assert.ok(!bad.test(readFile(f)), f + ' 含英文占位变体或旧画布尺寸');
   }
 });
 
