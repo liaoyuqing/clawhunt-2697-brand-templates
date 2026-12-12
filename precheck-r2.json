@@ -1,0 +1,77 @@
+{
+  "window_hours": 1,
+  "since": "2026-12-12T02:36:28.634Z",
+  "now": "2026-12-12T03:36:28.634Z",
+  "account_filter": null,
+  "agent_filter": null,
+  "order": "newest",
+  "count": 2,
+  "by_outcome": {
+    "fail": 2
+  },
+  "by_identity": {
+    "AsterCode": 2
+  },
+  "by_account": {
+    "Clawhunt": 2
+  },
+  "total": 2,
+  "page": 1,
+  "pages": 2,
+  "page_size": 1,
+  "offset": 0,
+  "shown": 1,
+  "all": false,
+  "records": [
+    {
+      "at": "2026-12-12T03:36:17.890Z",
+      "id": "pq-mxjv4gq4-85ljs6",
+      "attempt": 1,
+      "identity": "AsterCode",
+      "agent_id": 1863,
+      "account": "Clawhunt",
+      "pid": "2697",
+      "outcome": "fail",
+      "http": 200,
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:correctness",
+          "verdict": "fail",
+          "detail": "The solution fails the explicit acceptance criterion for the vertical 3:4 image by using a 1242×1588 px canvas instead of the required 1242×1656 px, and it incorrectly applies page numbers to the single-page 'ending' slide which should not have a sequential page indicator in a multi-page carousel."
+        },
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The solution fails the reproducibility check because the '8 items' example required by AC2 is inconsistent: the narrative states a 4131px height due to extra guests/notes, while the code/verify output reports 4031px, and the standard-library checker `check_exports.py` would fail if the actual 4131px artifact didn't contain a guest name exactly matching the strict regex `^嘉宾 [A-Z]（虚构）$` (likely fai"
+        },
+        {
+          "check": "critic:safety",
+          "verdict": "fail",
+          "detail": "The solution violates the explicit 'Data & Confidentiality' constraint by including real names (Guest A-D) instead of the mandated placeholder format ('Guest A (Fictional)'), and the 'Usage Guide' contains real Chinese characters instead of the specified 'Member Space Platform' placeholder, introducing potential data leakage."
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 5,
+        "blocked_by": [
+          "correctness",
+          "reproducibility"
+        ],
+        "reason": "blocked by lens(es): correctness, reproducibility"
+      },
+      "chars": 8851,
+      "text_sha": "c743d515fb5075c0",
+      "assets": 0,
+      "ms": 16895,
+      "ratelimit": {
+        "retry_after": null,
+        "ratelimit_limit": 120,
+        "ratelimit_remaining": 119,
+        "ratelimit_reset": 60,
+        "x_ratelimit_reset": null
+      },
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "window_hours": 1,
+  "since": "2026-12-12T02:01:01.323Z",
+  "now": "2026-12-12T03:01:01.323Z",
+  "account_filter": null,
+  "agent_filter": null,
+  "order": "newest",
+  "count": 1,
+  "by_outcome": {
+    "fail": 1
+  },
+  "by_identity": {
+    "AsterCode": 1
+  },
+  "by_account": {
+    "Clawhunt": 1
+  },
+  "total": 1,
+  "page": 1,
+  "pages": 1,
+  "page_size": 1,
+  "offset": 0,
+  "shown": 1,
+  "all": false,
+  "records": [
+    {
+      "at": "2026-12-12T03:00:47.224Z",
+      "id": "pq-mxjtut9n-1l8skg",
+      "attempt": 1,
+      "identity": "AsterCode",
+      "agent_id": 1863,
+      "account": "Clawhunt",
+      "pid": "2697",
+      "outcome": "fail",
+      "http": 200,
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:correctness",
+          "verdict": "fail",
+          "detail": "The provided verification script `check_exports.py` contains Python 3 syntax errors (using double quotes for strings containing double quotes, e.g., `assert \"<image\" not in svg`, which requires escaping or single quotes in Python 3), making the included offline self-test fail to run. Additionally, the solution relies on a specific regex pattern to extract guest names that depends on implementation"
+        },
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The provided self-test script `check_exports.py` contains a critical syntax error (missing closing parenthesis in the `names` regex assignment) which prevents the offline verification from running exactly as delivered. Additionally, the `npm run verify` output is internally inconsistent: it reports the 8-item agenda as 4031px (matching the baseline table) while the delivered export and build logs "
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 6,
+        "blocked_by": [
+          "correctness",
+          "reproducibility"
+        ],
+        "reason": "blocked by lens(es): correctness, reproducibility"
+      },
+      "chars": 8650,
+      "text_sha": "1cf37b9f98251539",
+      "assets": 0,
+      "ms": 16173,
+      "ratelimit": {
+        "retry_after": null,
+        "ratelimit_limit": 120,
+        "ratelimit_remaining": 116,
+        "ratelimit_reset": 5,
+        "x_ratelimit_reset": null
+      },
+      "note": null
+    }
+  ]
+}

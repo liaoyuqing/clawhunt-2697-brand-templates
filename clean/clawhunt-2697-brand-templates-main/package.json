@@ -1,0 +1,16 @@
+{
+  "name": "clawhunt-2697-brand-templates",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "会员空间平台 · 多图轮播与活动报名长图模板（方图 / 3:4 竖图 / 长图 / 社群小图）",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node --test tests/",
+    "check": "npm run build && npm run verify && npm run test"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
