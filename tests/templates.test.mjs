@@ -62,7 +62,7 @@ test('AC3 活动类型标签 3 种样式互不相同', () => {
 test('AC4 嘉宾全部为剪影占位与虚构称呼', () => {
   for (const g of checkGuests()) {
     assert.ok(g.silhouettes >= 3, g.slug + ' 剪影数量');
-    assert.ok(g.allFictional, g.slug + ' 称呼 ' + g.names.join(','));
+    assert.ok(g.allPlaceholder, g.slug + ' 称呼 ' + g.names.join(','));
     assert.ok(g.photo, g.slug + ' 缺少 data-photo="none"');
   }
 });

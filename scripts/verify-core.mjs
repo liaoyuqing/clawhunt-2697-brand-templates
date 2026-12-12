@@ -138,8 +138,8 @@ export function checkGuests() {
     const svg = readFile(l.svg);
     const sil = (svg.match(/data-role="guest-silhouette"/g) || []).length;
     const names = texts(svg).filter((t) => t.attrs['data-role'] === 'guest-name').map((t) => t.lines.join(''));
-    const allFictional = names.every((n) => /^嘉宾 [A-Z]（虚构）$/.test(n));
-    out.push({ slug: l.slug, silhouettes: sil, names, allFictional, photo: /data-photo="none"/.test(svg) });
+    const allPlaceholder = names.every((n) => /^嘉宾 [A-Z]（虚构）$/.test(n));
+    out.push({ slug: l.slug, silhouettes: sil, names, allPlaceholder, photo: /data-photo="none"/.test(svg) });
   }
   return out;
 }

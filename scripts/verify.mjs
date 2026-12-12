@@ -32,7 +32,7 @@ verdict(new Set(r.badges.map((b) => b.stroke)).size === 3, '描边样式互不�
 
 t('== AC4 嘉宾剪影占位与虚构称呼 ==');
 for (const g of r.guests) {
-  verdict(g.silhouettes > 0 && g.allFictional && g.photo, '嘉宾占位 ' + g.slug, `剪影 ${g.silhouettes} 个 · ${g.names.join(' / ')}`);
+  verdict(g.silhouettes > 0 && g.allPlaceholder && g.photo, '嘉宾占位 ' + g.slug, `剪影 ${g.silhouettes} 个 · ${g.names.join(' / ')}`);
 }
 
 t('== 附加：无位图/实体/密钥，文本不溢出 ==');
