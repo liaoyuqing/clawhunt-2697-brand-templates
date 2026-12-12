@@ -1,0 +1,12 @@
+{
+  "slug": "social-deadline",
+  "variant": "deadline",
+  "badge": "member",
+  "title": "报名通道即将关闭",
+  "deadline": "10 月 18 日 18:00 截止",
+  "cta": "未报名请扫码登记",
+  "titleLines": [
+    "报名通道",
+    "即将关闭"
+  ]
+}
