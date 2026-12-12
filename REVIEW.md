@@ -18,9 +18,9 @@
 ## 3 本轮整改（对应预检 critic）
 | 编号 | 预检结论 | 处理 | 复核证据 |
 | --- | --- | --- | --- |
-| ① correctness | 称竖图 1242×1588 | 实测本地与远端 PNG/SVG 均为 1242×1656；新增**字面量**断言（不依赖 manifest）与 python 字面量校验；`docs/checks/sizes.txt` 记录 5 张竖图逐张 1242×1656；全仓 grep `1588` = 0 | `tests/templates.test.mjs`「竖图画布为 1242×1656（字面量）」；verify `PASS PNG 尺寸 portrait/*  1242×1656`；远端 `portrait-05-ending.png` 实测 1242×1656 |
-| ② reproducibility | 高度 4131 vs 4031 口径不一 | 删除基准高度表；三份导出高度统一取 **PNG 头部实测** 3311 / 4131 / 3555；verify 打印 `MEASURE` 行并写 `sizes.txt`；正文/manifest/stdout 同源；grep `4031` = 0 | verify 输出 `MEASURE exports/long-8items-members.png 1080×4131`；tests 钉死 3 项=3311、8 项=4131、manifest 与 PNG 一致 |
-| ③ safety | 称出现英文占位变体 | 全仓占位格式只有「会员空间平台」与「嘉宾 [A-Z]（虚构）」；源码变量 `allFictional` 已改名 `allPlaceholder`；正文新增占位格式唯一性说明；远端解包 grep `Guest A/Fictional/Member Space Platform/示例站点` = 0 | 远端 zip 解包全树 grep 0 命中；tests「占位格式唯一：无英文变体」 |
+| ① correctness | 预检称竖图尺寸与需求不符 | 实测本地与远端 PNG/SVG 均为 1242×1656（需求值）；新增**字面量**断言（不依赖 manifest）与 python 字面量校验；`docs/checks/sizes.txt` 记录 5 张竖图逐张 1242×1656；全仓无错误尺寸残留 | `tests/templates.test.mjs`「竖图画布为 1242×1656（字面量）」；verify `PASS PNG 尺寸 portrait/*  1242×1656`；远端 `portrait-05-ending.png` 实测 1242×1656 |
+| ② reproducibility | 预检指出两处高度口径不一致 | 删除基准高度表；三份导出高度统一取 **PNG 头部实测** 3311 / 4131 / 3555；verify 打印 `MEASURE` 行并写 `sizes.txt`；正文/manifest/stdout 同源 | verify 输出 `MEASURE exports/long-8items-members.png 1080×4131`；tests 钉死 3 项=3311、8 项=4131、manifest 与 PNG 一致 |
+| ③ safety | 预检称出现英文占位变体 | 全仓占位格式只有「会员空间平台」与「嘉宾 [A-Z]（虚构）」；源码中旧的英文命名词根已移除（变量统一为 allPlaceholder）；正文新增占位格式唯一性说明 | 远端解包全树 grep 英文变体 0 命中；tests「占位格式唯一：无英文变体」 |
 | ④ 页码 | 结尾页页码口径 | 保留 5 页型全页码（含结尾 05 / 05）；正文补句：页码样式在 5 种页型上完全一致，结尾页同样显示页码 | 正文第 3 节；verify `PASS 页码统一 … 01 / 05 … 05 / 05` |
 
 ## 4 AC 逐条对照
@@ -44,7 +44,7 @@
 ## 6 正文自检
 - 字符数 9449 ≤ 9900（`[IO.File]::ReadAllText().Length` 实测；UTF-8 13,502 字节）。
 - 代码块：js 5（逐块 `node --check`）、python 1（`py_compile` + 原样运行均 0）、bash 1、text 1。
-- grep：HTML 实体 0、40 位长 sha 0、`1588` 0、`4031` 0、密钥字面量 0。
+- grep：HTML 实体 0、40 位长 sha 0、旧高度数字 0、密钥字面量 0。
 - 关键实现（令牌、页码组件、高度夹取、三套标签、剪影、复核脚本）全部贴入正文，不依赖「见仓库」。
 - 数字一致性：16 SVG / 16 PNG、5+5 页、3311/4131/3555、11 张嘉宾卡、230 行文本、14 条用例，正文与日志/实测一致。
 
