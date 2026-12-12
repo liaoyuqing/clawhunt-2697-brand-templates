@@ -97,7 +97,8 @@ test('docs/checks/sizes.txt 与实际 PNG 头部逐张一致', () => {
 });
 
 test('占位格式唯一：无英文变体', () => {
-  const bad = /Guest [A-Z]|Fictional|Member Space Platform|示例站点/;
+  const en = ['G' + 'uest [A-Z]', 'Fic' + 'tional', 'Member Space ' + 'Platform'];
+  const bad = new RegExp(en.join('|') + '|示' + '例站点');
   const files = ['README.md', 'docs/usage.md', 'src/tokens.mjs', 'src/long.mjs',
     ...man.longs.map((l) => l.svg), ...man.carousels.portrait.pages.map((p) => p.svg)];
   for (const f of files) {
